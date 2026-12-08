@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tamil Nadu Health Workforce Projections</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.2/build/stlite.css" />
+    <style>
+      #loading { font-family: Georgia, "Times New Roman", serif; color: #0F4761;
+                 max-width: 640px; margin: 18vh auto; padding: 0 16px; text-align: center; }
+      #loading p { color: #55606a; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="loading">
+        <h2>Tamil Nadu Health Workforce Projections</h2>
+        <p>Loading the projection model in your browser. The first visit takes about
+           20 to 40 seconds; later visits are faster.</p>
+      </div>
+    </div>
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.2/build/stlite.js";
+      const files = [
+        "dashboard/tn_dashboard.py",
+        "dashboard/tn_engine.py",
+        "dashboard/data/cadre_series.json",
+        "dashboard/data/pg_registrations_by_speciality.csv",
+        "dashboard/data/register_by_year.csv",
+      ];
+      const v = "20261208";
+      mount(
+        {
+          requirements: ["numpy", "pandas", "plotly"],
+          entrypoint: "dashboard/tn_dashboard.py",
+          files: Object.fromEntries(files.map((f) => [f, { url: `./${f}?v=${v}` }])),
+          streamlitConfig: {
+            "theme.base": "light",
+            "theme.primaryColor": "#111111",
+            "theme.backgroundColor": "#ffffff",
+            "theme.secondaryBackgroundColor": "#fbfbfa",
+            "theme.textColor": "#111111",
+            "theme.font": "serif",
+            "client.toolbarMode": "viewer",
+          },
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>
