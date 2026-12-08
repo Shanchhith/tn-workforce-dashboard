@@ -7,8 +7,11 @@ Centre for Management of Health Services, Indian Institute of Management Ahmedab
 
 ## Live dashboard
 
-Deployed on Streamlit Community Cloud. Every assumption in the sidebar is
-editable and every figure recomputes from it.
+**[shanchhith.github.io/tn-workforce-dashboard](https://shanchhith.github.io/tn-workforce-dashboard/)**
+
+It runs entirely in your browser, so the first visit takes 20 to 40 seconds to
+load. Every assumption in the sidebar is editable and every figure recomputes
+from it.
 
 ## What it projects
 
