@@ -1,0 +1,556 @@
+% =====================================================================
+% Tamil Nadu Health Workforce Projection to 2050
+% World Bank HRH Knowledge Consortium
+%
+% Compiles with pdfLaTeX on Overleaf. Only standard TeX Live packages.
+% Figures in figs/ are vector PDFs generated from the published model.
+% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}   % Times
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+
+% ---------------------------------------------------------------- style
+\definecolor{navy}{HTML}{0F4761}
+\definecolor{ink}{HTML}{1D2A33}
+\definecolor{slate}{HTML}{55606A}
+\definecolor{brick}{HTML}{C0392B}
+\definecolor{moss}{HTML}{2E8B57}
+\definecolor{mist}{HTML}{EEF3F7}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[square]
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=navy}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize,series=\mdseries}
+\setbeamercolor{framesubtitle}{fg=slate}
+\setbeamerfont{footline}{size=\tiny}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.35em}%
+  \usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\\[0.15em]
+  {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\\[0.25em]}%
+  {\color{navy}\rule{\textwidth}{0.8pt}}%
+}
+
+\setbeamertemplate{footline}{%
+  \hfill{\usebeamerfont{footline}\color{slate}%
+  Supply projection to 2050 \textbar\ World Bank HRH Knowledge Consortium \textbar\
+  \insertframenumber/\inserttotalframenumber}\hspace{1.2em}\vspace{0.6em}%
+}
+
+\newcommand{\tagbox}[2]{{\footnotesize\colorbox{#1}{\color{white}\strut\,#2\,}}}
+\newcommand{\dataTag}{\tagbox{navy}{TAKEN FROM DATA}}
+\newcommand{\assumeTag}{\tagbox{brick}{ASSUMED}}
+
+% ---------------------------------------------------------------- title
+\title{\textbf{Tamil Nadu Health Workforce}}
+\subtitle{A supply projection to 2050: doctors, specialists and twenty other cadres}
+\author{World Bank HRH Knowledge Consortium}
+\institute{}
+\date{\today}
+
+\begin{document}
+
+% ===================================================================== 1
+\begin{frame}[plain]
+  \vspace{1.2em}
+  {\color{navy}\rule{\textwidth}{1.2pt}}\\[0.8em]
+  {\huge\bfseries\color{navy} Tamil Nadu Health Workforce}\\[0.5em]
+  {\large\color{ink} A supply projection to 2050}\\[0.3em]
+  {\color{slate} Doctors, specialists and twenty other cadres}\\[1.0em]
+  {\color{navy}\rule{\textwidth}{0.5pt}}\\[0.6em]
+  {\footnotesize
+   {\color{navy}\bfseries World Bank HRH Knowledge Consortium}\\[0.4em]
+   {\color{slate} Method: WHO and World Bank Health Labour Market Framework}\\[0.3em]
+   {\color{slate} Interactive version: \texttt{tn-workforce-dashboard.streamlit.app}}}
+  \vfill
+  {\scriptsize\color{slate}
+   \textbf{Coverage note.} Where this deck refers to the health workforce, it
+   means doctors and specialists in full, nursing at degree level, and the
+   other cadres the university records. \textbf{Allied health is largely not
+   covered:} undergraduate allied health data could not be used, as the source
+   reports 10{,}593 admissions against seats that cannot support them, so only
+   postgraduate allied health appears. GNM and ANM nursing are in no source
+   file. Both gaps sit with bodies outside the university.\\[0.4em]
+   Every figure in this deck is reproducible from the published workbook and model.}
+\end{frame}
+
+% ===================================================================== 2
+\begin{frame}
+  \frametitle{The question, and the answer}
+  \framesubtitle{What this exercise set out to establish}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{The question.} How many doctors will Tamil Nadu
+      \emph{produce and retain} by 2050, given its medical seats, its
+      education pipeline and its losses?
+
+      \medskip
+      \textbf{The answer.} The state does not have an aggregate doctor
+      shortage and does not develop one.
+
+      \smallskip
+      \begin{itemize}\itemsep0.2em
+        \item It crossed the WHO density floor around \textbf{2016}
+        \item Active doctors rise from \textbf{151{,}248} to \textbf{517{,}657}
+        \item Density reaches \textbf{62.2 per 10{,}000}, about
+              \textbf{5.6 times} the WHO floor
+        \item The state adds \textbf{3.0 doctors for every one it loses}
+      \end{itemize}
+
+      \smallskip
+      {\footnotesize\color{slate} The binding constraint is \emph{control},
+      not volume: private capacity reaches 62 per cent of MBBS seats.}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \vspace{-0.4em}
+      \includegraphics[width=\textwidth]{figs/fig_stock.pdf}
+
+      \vspace{-0.2em}
+      {\scriptsize\color{slate} Supply against both benchmarks. Shaded
+      region is projected.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 3
+\begin{frame}
+  \frametitle{The data}
+  \framesubtitle{Eleven files from three State bodies, plus one public register}
+
+  \footnotesize
+  \begin{tabular}{@{}p{0.27\textwidth}p{0.40\textwidth}p{0.27\textwidth}@{}}
+    \toprule
+    \textbf{Source} & \textbf{What it gives} & \textbf{Coverage} \\
+    \midrule
+    Medical Selection Committee &
+      MBBS seats, government against self-financing; MD, MS, PG Diploma,
+      superspeciality and DNB seat matrices; prospectuses &
+      2015--16 to 2025--26 \\[0.35em]
+    Dr.\ M.G.R.\ Medical University &
+      Sanctioned seats \emph{and} admissions, and actual pass-outs, by
+      institution. Source of every fill and completion rate &
+      2021--2025, 27 courses \\[0.35em]
+    Tamil Nadu Medical Council &
+      Registrations by course, year and sex: MBBS, foreign graduates,
+      MD, MS, DM, M.Ch, DNB, PG Diploma &
+      2020--2025, 133 course lines \\[0.35em]
+    NMC Indian Medical Register &
+      Year of registration for every doctor on the Tamil Nadu roll.
+      The stock model's backbone &
+      1927--2025, 193{,}264 records \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      {\footnotesize\textbf{Independently cross-checked.} The scraped
+      register and the Council's own count agree to within
+      \textbf{0.17 per cent}, and exactly in 2024.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\footnotesize\textbf{Not held.} The Tamil Nadu Nurses and Midwives
+      Council register. GNM and ANM therefore appear nowhere, which is the
+      single largest gap in this assessment.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 4
+\begin{frame}
+  \frametitle{How the projection works}
+  \framesubtitle{A stock-and-flow model with an explicit education pipeline}
+
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \footnotesize
+      \textbf{1. Seats.} Government and private modelled separately,
+      because they behave differently. \hfill \dataTag
+
+      \smallskip
+      \textbf{2. Seats become graduates.} Multiply by fill (99.8 per cent)
+      and completion (95 per cent). \hfill \dataTag
+
+      \smallskip
+      \textbf{3. Wait.} Six years for MBBS, three for PG. The doctors
+      registering in 2050 come from the 2044 intake:\\
+      $15{,}776 \times 0.998 \times 0.95 = 14{,}957$.
+
+      \smallskip
+      \textbf{4. Add those outside state counselling.} About half the
+      inflow: external entrants 4{,}575 and foreign graduates 3{,}000.
+
+      \smallskip
+      \textbf{5. Subtract exits.} Retirement 1{,}692, deaths 1{,}255,
+      migration 4{,}503. \hfill \assumeTag
+
+      \smallskip
+      \textbf{6. Roll the stock.}
+      $\text{Active}_t = \text{Active}_{t-1} + \text{entrants} - \text{exits}$,
+      from 1927. Holds to under one doctor in all 39 transitions.
+
+      \smallskip
+      \textbf{7. Specialists sit inside the stock}, never on top of it.
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \vspace{-0.6em}
+      \includegraphics[width=\textwidth]{figs/fig_flows.pdf}
+
+      \vspace{0.2em}
+      {\scriptsize\color{slate} Entrants run roughly three times exits
+      throughout, which is why the stock compounds. Exits are dominated by
+      migration, not retirement: the large cohorts registered in the 2010s
+      do not reach 60 within this window.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 5
+\begin{frame}
+  \frametitle{Why we do not use CAGR}
+  \framesubtitle{Growth is fitted in levels, and the shape is tested rather than assumed}
+
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      Private MBBS seats grew from 1{,}010 in 2015 to 4{,}750 in 2025, a
+      compound rate of \textbf{16.7 per cent a year}. Extrapolated:
+
+      \medskip
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & \textbf{CAGR} & \textbf{Model} \\
+        \midrule
+        2030 & 10{,}301 & 6{,}503 \\
+        2040 & 48{,}445 & 9{,}506 \\
+        2050 & \textbf{227{,}837} & \textbf{9{,}933} \\
+        \bottomrule
+      \end{tabular}
+
+      \medskip
+      227{,}837 seats in one state, against an all-India capacity of
+      roughly 120{,}000 today. Compounding has no ceiling: it assumes
+      nothing ever constrains growth, not faculty, beds, land or
+      regulatory approval.
+
+      \smallskip
+      \textbf{Three failures here.} It has no ceiling; it is fooled by a
+      small 2015 base (increments have been flatly additive at about 460
+      seats a year since 2019--20); and it is meaningless where there is
+      no growth at all, as government seats grew 0.12 per cent a year.
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \vspace{-0.4em}
+      \includegraphics[width=\textwidth]{figs/fig_cagr.pdf}
+
+      \vspace{-0.1em}
+      {\scriptsize\color{slate} Log scale. Private seats get a bounded
+      logistic, PG seats a straight line at $+321.5$ a year, government
+      seats a policy step. No compounding anywhere in the projection.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 6
+\begin{frame}
+  \frametitle{The central projection}
+  \framesubtitle{Government consolidation to 6{,}000 by 2035; private logistic to a ceiling of 10{,}000}
+
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        & \textbf{2025} & \textbf{2030} & \textbf{2040} & \textbf{2050} \\
+        \midrule
+        Government MBBS seats & 5{,}200 & 5{,}600 & 6{,}000 & 6{,}000 \\
+        Private MBBS seats    & 4{,}750 & 7{,}146 & 9{,}506 & 9{,}933 \\
+        \textbf{Total MBBS seats} & \textbf{9{,}950} & \textbf{12{,}746}
+                              & \textbf{15{,}506} & \textbf{15{,}933} \\
+        PG seats              & 5{,}534 & 6{,}847 & 10{,}062 & 11{,}153 \\
+        \midrule
+        Entrants per year     & 12{,}445 & 16{,}086 & 21{,}227 & 22{,}532 \\
+        Exits per year        & 2{,}489 & 3{,}288 & 5{,}247 & 7{,}450 \\
+        \midrule
+        \textbf{Active doctors} & \textbf{151{,}248} & \textbf{211{,}758}
+                              & \textbf{360{,}393} & \textbf{517{,}657} \\
+        Active specialists    & 63{,}790 & 91{,}690 & 159{,}860 & 240{,}513 \\
+        Doctors per 10{,}000  & 19.6 & 27.0 & 44.6 & 62.2 \\
+        \midrule
+        Population (million)  & 77.3 & 78.5 & 80.8 & 83.3 \\
+        WHO need              & 86{,}015 & 87{,}305 & 89{,}942 & 92{,}659 \\
+        Revised projected need & 151{,}248 & 175{,}352 & 233{,}187 & 305{,}668 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \footnotesize
+      \textbf{Two benchmarks, not one.}
+
+      \smallskip
+      The \textcolor{brick}{\textbf{WHO need}} is a fixed per-head floor:
+      11.1 doctors per 10{,}000, a quarter of the 44.5 skilled health
+      worker threshold. It can only rise as fast as the population,
+      which grows 7.7 per cent over the period. It is a floor for basic
+      coverage, not a target.
+
+      \smallskip
+      The \textcolor{moss}{\textbf{revised projected need}} asks what the
+      state's own economy will support. It starts from the doctors Tamil
+      Nadu actually has in 2025 and moves with income, ageing and the
+      shift away from out-of-pocket payment, using published elasticities
+      (0.244 income, $-0.099$ out-of-pocket, 0.516 population aged 65 and
+      over).
+
+      \smallskip
+      Supply exceeds both in every year: \textbf{5.6 times} the WHO floor
+      and \textbf{1.7 times} the revised need by 2050.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 7
+\begin{frame}
+  \frametitle{Scenarios and sensitivity}
+  \framesubtitle{The finding survives every parameter tested}
+
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \footnotesize
+      \textbf{Seat scenarios, 2050.} Government seats are set by policy,
+      so these are choices rather than forecasts.
+
+      \smallskip
+      \scriptsize
+      \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Scenario} & \textbf{Seats} & \textbf{Doctors} & \textbf{Density} \\
+        \midrule
+        Frozen at 5{,}200 & 13{,}180 & 488{,}238 & 58.6 \\
+        \textbf{Consolidation} & \textbf{15{,}933} & \textbf{517{,}657} & \textbf{62.2} \\
+        Full capacity & 21{,}086 & 557{,}109 & 66.9 \\
+        \bottomrule
+      \end{tabular}
+
+      \medskip
+      \footnotesize
+      \textbf{The spread is narrow.} Tripling the government seat
+      ambition moves 2050 density by 4.7 points. Seats are not the lever
+      people assume.
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \footnotesize
+      \textbf{Emigration, the parameter that matters.} No direct measure
+      of Tamil Nadu doctor out-migration exists, so this is calibrated,
+      not observed.
+
+      \smallskip
+      \scriptsize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Rate} & \textbf{Doctors 2050} & \textbf{Density} \\
+        \midrule
+        0.6 per cent & 557{,}686 & 67.0 \\
+        \textbf{1.2 per cent} & \textbf{517{,}657} & \textbf{62.2} \\
+        2.0 per cent & 469{,}842 & 56.4 \\
+        3.0 per cent & 417{,}894 & 50.2 \\
+        \bottomrule
+      \end{tabular}
+
+      \medskip
+      \footnotesize
+      Even at 3 per cent a year, a 47 per cent cumulative career loss and
+      well above any plausible estimate, density still reaches
+      \textbf{50.2}, more than four times the WHO floor.
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3em}
+  \begin{center}
+    \colorbox{mist}{\parbox{0.95\textwidth}{\scriptsize
+    \textbf{This is an unconstrained supply projection.} It answers how
+    many doctors the state will produce and retain, not how many the
+    health system will employ. A 2050 density of 62.2 would be roughly
+    twice the OECD average. That is the model reporting that current
+    seat-expansion trajectories exceed any plausible absorption capacity.}}
+  \end{center}
+\end{frame}
+
+% ===================================================================== 8
+\begin{frame}
+  \frametitle{Specialists, by discipline}
+  \framesubtitle{A division of the specialist stock, not a separate model}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \vspace{-0.5em}
+      \includegraphics[width=\textwidth]{figs/fig_spec.pdf}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      The register records a year of registration and \emph{no
+      qualification}, so the standing stock cannot be cut by discipline
+      from it. The Council file does give the flow, by speciality and by
+      sex, for 2020 to 2025.
+
+      \smallskip
+      Those four award streams (MD, MS, DNB medical and DNB surgical
+      broad speciality) sum to \textbf{exactly} the PG registrations the
+      model already uses, in all six years, 28{,}809 in total. Their
+      shares therefore divide the projected stock \textbf{without changing
+      it by a single doctor}.
+
+      \medskip
+      \textbf{Three things to note.}
+      \begin{itemize}\itemsep0.25em
+        \item The top three disciplines take \textbf{36 per cent} of all
+              PG output; the top ten take 80 per cent
+        \item Women are \textbf{53 per cent} of new specialists, but the
+              spread is extreme: 97 per cent in Obstetrics and
+              Gynaecology, \textbf{3 per cent} in Orthopaedics
+        \item Geriatrics registered \textbf{46} specialists in six years,
+              and Medical Genetics \textbf{one}, in an ageing state
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================================== 9
+\begin{frame}
+  \frametitle{The other twenty cadres}
+  \framesubtitle{Annual qualified output, and what is missing}
+
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        \textbf{Group} & \textbf{2027} & \textbf{2050} \\
+        \midrule
+        Nursing (degree only) & 13{,}042 & 25{,}330 \\
+        Pharmacy              & 8{,}468  & 20{,}114 \\
+        Rehabilitation        & 3{,}230  & 5{,}220 \\
+        AYUSH                 & 2{,}834  & 4{,}717 \\
+        Dental                & 2{,}167  & 2{,}608 \\
+        Allied health (PG)    & 280      & 333 \\
+        \midrule
+        \textbf{Total} & \textbf{30{,}022} & \textbf{58{,}323} \\
+        \bottomrule
+      \end{tabular}
+
+      \smallskip
+      {\scriptsize\color{slate} Twenty cadres, built on the same
+      pipeline chain from the University's seat and pass-out files.}
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \footnotesize
+      \colorbox{mist}{\parbox{0.96\textwidth}{\textbf{These are annual
+      qualifications, not a practising workforce.} No register comparable
+      to the NMC register exists for these cadres, so there is no stock,
+      no attrition and no benchmark. \textbf{They cannot be added to the
+      doctor numbers.}}}
+
+      \medskip
+      \textbf{What is missing, and why it matters}
+      \begin{itemize}\itemsep0.25em
+        \item \textbf{GNM and ANM nursing} sit with the Tamil Nadu Nurses
+              and Midwives Council and appear in no file we hold. Nursing
+              output is therefore understated, and this is the largest
+              single gap
+        \item \textbf{Allied health UG} is excluded: the sheet reports
+              10{,}593 admissions against seats that cannot support it
+        \item MD Naturopathy and Yoga, MD Unani and Pharm.D Post
+              Baccalaureate are too thin to project
+      \end{itemize}
+
+      \smallskip
+      {\scriptsize\color{slate} Fill rates outside medicine are nothing
+      like medicine: MBBS fills 99.8 per cent of seats, Post Basic BSc
+      Nursing 48 per cent. This model therefore runs on admissions, not
+      on sanctioned seats.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================================================================== 10
+\begin{frame}
+  \frametitle{Assumptions, provenance and sources}
+  \framesubtitle{Of 39 model parameters: 7 taken from data, 5 fitted, 4 derived, 6 published, 16 ours}
+
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \footnotesize
+      \textbf{For the State to confirm.} These four are our judgment, not
+      the State's position.
+
+      \smallskip
+      \scriptsize
+      \begin{tabular}{@{}p{0.52\textwidth}p{0.40\textwidth}@{}}
+        \toprule
+        \textbf{Assumption} & \textbf{Current value} \\
+        \midrule
+        Government seat target and year & 6{,}000 by 2035 \\
+        Private seat ceiling            & 10{,}000 \\
+        PG cap, share of MBBS seats     & 70 per cent \\
+        Revised need: GSDP per capita, 65+ growth & 6.5 to 4.0 per cent; 3.5 per cent \\
+        \bottomrule
+      \end{tabular}
+
+      \medskip
+      \footnotesize
+      \textbf{The soft points, stated plainly.} Emigration is calibrated,
+      not observed, and is the most consequential parameter. Age at
+      registration is inferred at 24, because the register records no
+      birth date. Specialist inflows before 2020 rest on a back-cast that
+      is roughly 60 per cent of the gross inflow behind the 2025 stock.
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \textbf{Provenance, everywhere.} Every parameter carries a status in
+      the workbook and on the dashboard, in one vocabulary:
+      {\scriptsize\textsc{taken from data}, \textsc{fitted},
+      \textsc{derived}, \textsc{calibrated}, \textsc{inferred},
+      \textsc{published}, \textsc{assumed}, \textsc{policy scenario}.}
+
+      \medskip
+      \textbf{Validation.} The engine behind the dashboard reproduces the
+      published model to \textbf{0.000000} on all thirteen series.
+      Register against Council count: agree to 0.17 per cent. PG pipeline
+      held-out test: 2{,}707 predicted against 2{,}717 observed.
+
+      \smallskip
+      \scriptsize
+      \textbf{Sources.} Liu JX, Goryakin Y, Maeda A, Bruckner T,
+      Scheffler RM. \emph{Global Health Workforce Labor Market Projections
+      for 2030}. Human Resources for Health 2017;15:11 (World Bank PRWP
+      7790). \textbar\ WHO, \emph{Health Labour Market Analysis
+      Guidebook}, 2021. \textbar\ WHO, \emph{Global Strategy on HRH:
+      Workforce 2030}, 2016. \textbar\ National Commission on
+      Population, MoHFW, \emph{Population Projections for India and
+      States 2011--2036}, 2019.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
